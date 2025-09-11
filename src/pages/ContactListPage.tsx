@@ -1,46 +1,63 @@
-import React, {memo, useState} from 'react';
-import {CommonPageProps} from './types';
-import {Col, Row} from 'react-bootstrap';
-import {ContactCard} from 'src/components/ContactCard';
-import {FilterForm, FilterFormValues} from 'src/components/FilterForm';
-import {ContactDto} from 'src/types/dto/ContactDto';
+import React, { memo, useEffect, useState } from "react";
+import { Col, Row } from "react-bootstrap";
+import { useSelector } from "react-redux";
 
+import { ContactCard } from "src/components/ContactCard";
+import { FilterForm, FilterFormValues } from "src/components/FilterForm";
 
-export const ContactListPage = memo<CommonPageProps>(({
-  contactsState, groupContactsState
-}) => {
-  const [contacts, setContacts] = useState<ContactDto[]>(contactsState[0])
+import {
+  selectContacts,
+  selectContactsLoading,
+  selectContactsError,
+} from "src/features/contacts/selectors";
+import { selectGroups } from "src/features/groups/selectors";
+import { ContactDto } from "src/types/dto/ContactDto";
+
+export const ContactListPage = memo(() => {
+  const contacts = useSelector(selectContacts);
+  const groups = useSelector(selectGroups);
+  const loading = useSelector(selectContactsLoading);
+  const error = useSelector(selectContactsError);
+
+  const [filtered, setFiltered] = useState<ContactDto[]>(contacts);
+
+  useEffect(() => {
+    setFiltered(contacts);
+  }, [contacts]);
+
   const onSubmit = (fv: Partial<FilterFormValues>) => {
-    let findContacts: ContactDto[] = contactsState[0];
+    let list = contacts;
 
-    if (fv.name) {
-      const fvName = fv.name.toLowerCase();
-      findContacts = findContacts.filter(({name}) => (
-        name.toLowerCase().indexOf(fvName) > -1
-      ))
+    // безопасная проверка name
+    const name = fv.name?.trim();
+    if (name && name.length > 0) {
+      const needle = name.toLowerCase();
+      list = list.filter((c) => c.name.toLowerCase().includes(needle));
     }
 
     if (fv.groupId) {
-      const groupContacts = groupContactsState[0].find(({id}) => id === fv.groupId);
-
-      if (groupContacts) {
-        findContacts = findContacts.filter(({id}) => (
-          groupContacts.contactIds.includes(id)
-        ))
-      }
+      const g = groups.find((g) => g.id === fv.groupId);
+      if (g) list = list.filter((c) => g.contactIds.includes(c.id));
     }
 
-    setContacts(findContacts)
-  }
+    setFiltered(list);
+  };
+
+  if (loading) return <div>Загрузка контактов…</div>;
+  if (error) return <div>Ошибка: {error}</div>;
 
   return (
     <Row xxl={1}>
       <Col className="mb-3">
-        <FilterForm groupContactsList={groupContactsState[0]} initialValues={{}} onSubmit={onSubmit} />
+        <FilterForm
+          groupContactsList={groups}
+          initialValues={{}}
+          onSubmit={onSubmit}
+        />
       </Col>
       <Col>
         <Row xxl={4} className="g-4">
-          {contacts.map((contact) => (
+          {filtered.map((contact) => (
             <Col key={contact.id}>
               <ContactCard contact={contact} withLink />
             </Col>
@@ -49,4 +66,4 @@ export const ContactListPage = memo<CommonPageProps>(({
       </Col>
     </Row>
   );
-})
+});

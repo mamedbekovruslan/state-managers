@@ -1,19 +1,28 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.scss';
-import {MainApp} from './apps/MainApp';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.scss";
+import { MainApp } from "./apps/MainApp";
+import reportWebVitals from "./reportWebVitals";
+
+import { Provider } from "react-redux";
+import { store } from "src/store";
+import { loadContacts } from "src/features/contacts/thunks";
+import { loadGroups } from "src/features/groups/thunks";
 
 const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
+  document.getElementById("root") as HTMLElement
 );
+
+// стартам асинхронную загрузку (имитация API)
+store.dispatch<any>(loadContacts());
+store.dispatch<any>(loadGroups());
+
 root.render(
   <React.StrictMode>
-    <MainApp />
+    <Provider store={store}>
+      <MainApp />
+    </Provider>
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
