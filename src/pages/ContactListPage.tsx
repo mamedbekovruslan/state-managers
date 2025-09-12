@@ -1,6 +1,8 @@
 import React, { memo, useEffect, useState } from "react";
-import { Col, Row } from "react-bootstrap";
 import { useSelector } from "react-redux";
+import Box from "@mui/material/Box";
+import CircularProgress from "@mui/material/CircularProgress";
+import Alert from "@mui/material/Alert";
 
 import { ContactCard } from "src/components/ContactCard";
 import { FilterForm, FilterFormValues } from "src/components/FilterForm";
@@ -12,6 +14,7 @@ import {
 } from "src/features/contacts/selectors";
 import { selectGroups } from "src/features/groups/selectors";
 import { ContactDto } from "src/types/dto/ContactDto";
+import { Row, Col } from "react-bootstrap";
 
 export const ContactListPage = memo(() => {
   const contacts = useSelector(selectContacts);
@@ -28,7 +31,6 @@ export const ContactListPage = memo(() => {
   const onSubmit = (fv: Partial<FilterFormValues>) => {
     let list = contacts;
 
-    // безопасная проверка name
     const name = fv.name?.trim();
     if (name && name.length > 0) {
       const needle = name.toLowerCase();
@@ -43,8 +45,9 @@ export const ContactListPage = memo(() => {
     setFiltered(list);
   };
 
-  if (loading) return <div>Загрузка контактов…</div>;
-  if (error) return <div>Ошибка: {error}</div>;
+  if (error) {
+    return <Alert severity="error">Ошибка загрузки контактов: {error}</Alert>;
+  }
 
   return (
     <Row xxl={1}>
@@ -55,15 +58,27 @@ export const ContactListPage = memo(() => {
           onSubmit={onSubmit}
         />
       </Col>
-      <Col>
-        <Row xxl={4} className="g-4">
-          {filtered.map((contact) => (
-            <Col key={contact.id}>
-              <ContactCard contact={contact} withLink />
-            </Col>
-          ))}
-        </Row>
-      </Col>
+      {loading ? (
+        <Box
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          height="50vh"
+          mt={4}
+        >
+          <CircularProgress />
+        </Box>
+      ) : (
+        <Col>
+          <Row xxl={4} className="g-4">
+            {filtered.map((contact) => (
+              <Col key={contact.id}>
+                <ContactCard contact={contact} withLink />
+              </Col>
+            ))}
+          </Row>
+        </Col>
+      )}
     </Row>
   );
 });

@@ -22,7 +22,7 @@ export const GroupContactsCard = memo<GroupContactsCardProps>(
     withLink,
   }) => {
     return (
-      <Card>
+      <Card style={{ height: "100%" }}>
         <CardHeader
           title={
             withLink ? (
