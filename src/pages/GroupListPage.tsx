@@ -1,7 +1,6 @@
 import React, { memo } from "react";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "src/store/hooks";
 
-import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
@@ -16,9 +15,9 @@ import { GroupContactsDto } from "src/types/dto/GroupContactsDto";
 import { Row, Col } from "react-bootstrap";
 
 export const GroupListPage = memo(() => {
-  const groups = useSelector(selectGroups);
-  const loading = useSelector(selectGroupsLoading);
-  const error = useSelector(selectGroupsError);
+  const groups = useAppSelector(selectGroups);
+  const loading = useAppSelector(selectGroupsLoading);
+  const error = useAppSelector(selectGroupsError);
 
   if (loading) {
     return (

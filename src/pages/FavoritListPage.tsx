@@ -1,7 +1,6 @@
 import React, { memo } from "react";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "src/store/hooks";
 
-import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
@@ -15,9 +14,9 @@ import {
 import { Row, Col } from "react-bootstrap";
 
 export const FavoritListPage = memo(() => {
-  const contacts = useSelector(selectFavoriteContacts);
-  const loading = useSelector(selectContactsLoading);
-  const error = useSelector(selectContactsError);
+  const contacts = useAppSelector(selectFavoriteContacts);
+  const loading = useAppSelector(selectContactsLoading);
+  const error = useAppSelector(selectContactsError);
 
   if (loading) {
     return (

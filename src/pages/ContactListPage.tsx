@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "src/store/hooks";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
@@ -17,10 +17,10 @@ import { ContactDto } from "src/types/dto/ContactDto";
 import { Row, Col } from "react-bootstrap";
 
 export const ContactListPage = memo(() => {
-  const contacts = useSelector(selectContacts);
-  const groups = useSelector(selectGroups);
-  const loading = useSelector(selectContactsLoading);
-  const error = useSelector(selectContactsError);
+  const contacts = useAppSelector(selectContacts);
+  const groups = useAppSelector(selectGroups);
+  const loading = useAppSelector(selectContactsLoading);
+  const error = useAppSelector(selectContactsError);
 
   const [filtered, setFiltered] = useState<ContactDto[]>(contacts);
 

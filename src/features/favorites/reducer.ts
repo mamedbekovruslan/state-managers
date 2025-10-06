@@ -1,6 +1,8 @@
-import { AnyAction } from "redux";
-import { FAVORITES_TOGGLE } from "./actionTypes";
-import { FavoritesState } from "./types";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
+interface FavoritesState {
+  ids: string[];
+}
 
 const saved = (() => {
   try {
@@ -10,20 +12,25 @@ const saved = (() => {
   }
 })();
 
-const initial: FavoritesState = { ids: Array.isArray(saved) ? saved : [] };
-export function favoritesReducer(
-  state = initial,
-  action: AnyAction
-): FavoritesState {
-  switch (action.type) {
-    case FAVORITES_TOGGLE: {
-      const id = action.payload as string;
+const initialState: FavoritesState = {
+  ids: Array.isArray(saved) ? saved : [],
+};
+
+const favoritesSlice = createSlice({
+  name: "favorites",
+  initialState,
+  reducers: {
+    favoritesToggle: (state, action: PayloadAction<string>) => {
+      const id = action.payload;
       const exists = state.ids.includes(id);
-      return {
-        ids: exists ? state.ids.filter((x) => x !== id) : [...state.ids, id],
-      };
-    }
-    default:
-      return state;
-  }
-}
+      if (exists) {
+        state.ids = state.ids.filter((x) => x !== id);
+      } else {
+        state.ids.push(id);
+      }
+    },
+  },
+});
+
+export const { favoritesToggle } = favoritesSlice.actions;
+export default favoritesSlice.reducer;

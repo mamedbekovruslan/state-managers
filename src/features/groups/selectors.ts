@@ -1,5 +1,5 @@
-import { RootState } from "src/store/rootReducer";
+import { RootState } from "src/store";
 
-export const selectGroups = (s: RootState) => s.groups.list;
-export const selectGroupsLoading = (s: RootState) => s.groups.loading;
-export const selectGroupsError = (s: RootState) => s.groups.error;
+export const selectGroups = (state: RootState) => state.groups.list;
+export const selectGroupsLoading = (state: RootState) => state.groups.loading;
+export const selectGroupsError = (state: RootState) => state.groups.error;

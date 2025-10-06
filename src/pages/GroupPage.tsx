@@ -1,4 +1,4 @@
-import { useSelector } from "react-redux";
+import { useAppSelector } from "src/store/hooks";
 import { useParams } from "react-router-dom";
 import { selectGroups } from "src/features/groups/selectors";
 import { selectContacts } from "src/features/contacts/selectors";
@@ -10,8 +10,8 @@ import { GroupContactsCard } from "src/components/GroupContactsCard";
 
 export const GroupPage = memo(() => {
   const { groupId } = useParams<{ groupId: string }>();
-  const groups = useSelector(selectGroups);
-  const contacts = useSelector(selectContacts);
+  const groups = useAppSelector(selectGroups);
+  const contacts = useAppSelector(selectContacts);
   const group = groups.find((g) => g.id === groupId);
   const list = group
     ? contacts.filter((c) => group.contactIds.includes(c.id))
@@ -27,7 +27,7 @@ export const GroupPage = memo(() => {
       </Col>
       <Col>
         <Row xxl={4} className="g-4">
-          {contacts.map((contact) => (
+          {list.map((contact) => (
             <Col key={contact.id}>
               <ContactCard contact={contact} withLink />
             </Col>

@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import { Link as RouterLink } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "src/store/hooks";
 
 import Card from "@mui/material/Card";
 import CardHeader from "@mui/material/CardHeader";
@@ -16,9 +16,9 @@ import Typography from "@mui/material/Typography";
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 
-import { favoritesToggle } from "src/features/favorites/actions";
 import { selectFavoriteIds } from "src/features/favorites/selectors";
 import { ContactDto } from "src/types/dto/ContactDto";
+import { favoritesToggle } from "src/features/favorites/actions";
 
 interface ContactCardProps {
   contact: ContactDto;
@@ -28,8 +28,8 @@ interface ContactCardProps {
 export const ContactCard = memo<ContactCardProps>(({ contact, withLink }) => {
   const { photo, id, name, phone, birthday, address } = contact;
 
-  const dispatch = useDispatch();
-  const favoriteIds = useSelector(selectFavoriteIds);
+  const dispatch = useAppDispatch();
+  const favoriteIds = useAppSelector(selectFavoriteIds);
   const isFav = favoriteIds.includes(id);
 
   const toggleFav = () => dispatch(favoritesToggle(id));
