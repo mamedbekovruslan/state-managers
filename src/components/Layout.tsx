@@ -1,31 +1,40 @@
-import {Outlet, useLocation} from 'react-router-dom';
-import {Col, Container, Row} from 'react-bootstrap';
-import React from 'react';
-import {MainMenu} from './MainMenu';
-import {Breadcrumbs} from 'src/components/Breadcrumbs';
+import React from "react";
+import { Outlet, useLocation } from "react-router-dom";
 
-export const Layout = () => {
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Box from "@mui/material/Box";
+
+import { MainMenu } from "./MainMenu";
+import { Breadcrumbs } from "src/components/Breadcrumbs";
+
+export const Layout: React.FC = () => {
   const location = useLocation();
-  const pathNames = location.pathname.split('/').filter((x) => x);
+  const pathNames = location.pathname.split("/").filter(Boolean);
 
   return (
-    <Container>
-      <Row>
-        <Col xxl={12}>
+    <Container maxWidth="lg" sx={{ py: 2 }}>
+      <Grid
+        container
+        spacing={2}
+        sx={{ display: "flex", flexDirection: "column" }}
+      >
+        <Grid>
           <MainMenu />
-        </Col>
-        <Col xxl={12}>
-          <Breadcrumbs pathNames={pathNames}/>
-        </Col>
-        <Col xxl={12}>
-          <Outlet />
-        </Col>
-        <Col xxl={12}>
-          <footer>
+        </Grid>
 
-          </footer>
-        </Col>
-      </Row>
+        <Grid>
+          <Breadcrumbs pathNames={pathNames} />
+        </Grid>
+
+        <Grid>
+          <Outlet />
+        </Grid>
+
+        <Grid>
+          <Box component="footer" sx={{ minHeight: 24 }} />
+        </Grid>
+      </Grid>
     </Container>
   );
-}
+};
