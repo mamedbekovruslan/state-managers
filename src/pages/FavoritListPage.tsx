@@ -1,22 +1,18 @@
 import React, { memo } from "react";
-import { useAppSelector } from "src/store/hooks";
+import { observer } from "mobx-react-lite";
 
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
 
 import { ContactCard } from "src/components/ContactCard";
-import { selectFavoriteContacts } from "src/features/favorites/selectors";
-import {
-  selectContactsLoading,
-  selectContactsError,
-} from "src/features/contacts/selectors";
 import { Row, Col } from "react-bootstrap";
+import { useStore } from "src/store";
 
-export const FavoritListPage = memo(() => {
-  const contacts = useAppSelector(selectFavoriteContacts);
-  const loading = useAppSelector(selectContactsLoading);
-  const error = useAppSelector(selectContactsError);
+export const FavoritListPage = observer(() => {
+  const { favoritesStore, contactsStore } = useStore();
+  const contacts = favoritesStore.favoriteContacts;
+  const { loading, error } = contactsStore;
 
   if (loading) {
     return (

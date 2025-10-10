@@ -1,23 +1,18 @@
 import React, { memo } from "react";
-import { useAppSelector } from "src/store/hooks";
+import { observer } from "mobx-react-lite";
 
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
 
 import { GroupContactsCard } from "src/components/GroupContactsCard";
-import {
-  selectGroups,
-  selectGroupsLoading,
-  selectGroupsError,
-} from "src/features/groups/selectors";
 import { GroupContactsDto } from "src/types/dto/GroupContactsDto";
 import { Row, Col } from "react-bootstrap";
+import { useStore } from "src/store";
 
-export const GroupListPage = memo(() => {
-  const groups = useAppSelector(selectGroups);
-  const loading = useAppSelector(selectGroupsLoading);
-  const error = useAppSelector(selectGroupsError);
+export const GroupListPage = observer(() => {
+  const { groupsStore } = useStore();
+  const { list: groups, loading, error } = groupsStore;
 
   if (loading) {
     return (

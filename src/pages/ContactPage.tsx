@@ -1,13 +1,13 @@
-import { useAppSelector } from "src/store/hooks";
+import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
 import { ContactCard } from "src/components/ContactCard";
 import { Empty } from "src/components/Empty";
-import { selectContacts } from "src/features/contacts/selectors";
+import { useStore } from "src/store";
 
-export const ContactPage = () => {
+export const ContactPage = observer(() => {
   const { contactId } = useParams<{ contactId: string }>();
-  const contact = useAppSelector(selectContacts).find(
-    (c) => c.id === contactId
-  );
+  const { contactsStore } = useStore();
+  const contact = contactsStore.getContactById(contactId!);
+
   return contact ? <ContactCard contact={contact} /> : <Empty />;
-};
+});

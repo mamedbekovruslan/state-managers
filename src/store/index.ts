@@ -1,26 +1,20 @@
-import favoritesReducer from "src/features/favorites/reducer";
-import groupsReducer from "src/features/groups/reducer";
-import contactsReducer from "src/features/contacts/reducer";
-import { configureStore } from "@reduxjs/toolkit";
+import { createContext, useContext } from "react";
+import { ContactsStore } from "./contactsStore";
+import { GroupsStore } from "./groupsStore";
+import { FavoritesStore } from "./favoritesStore";
 
-export const store = configureStore({
-  reducer: {
-    contacts: contactsReducer,
-    groups: groupsReducer,
-    favorites: favoritesReducer,
-  },
-});
+export class RootStore {
+  contactsStore: ContactsStore;
+  groupsStore: GroupsStore;
+  favoritesStore: FavoritesStore;
 
-// Подписка на изменения для localStorage
-store.subscribe(() => {
-  const state = store.getState();
-  const ids = state.favorites.ids;
-  try {
-    localStorage.setItem("favorites_ids", JSON.stringify(ids));
-  } catch (error) {
-    console.error("Error saving favorites to localStorage:", error);
+  constructor() {
+    this.contactsStore = new ContactsStore(this);
+    this.groupsStore = new GroupsStore(this);
+    this.favoritesStore = new FavoritesStore(this);
   }
-});
+}
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+export const rootStore = new RootStore();
+export const StoreContext = createContext(rootStore);
+export const useStore = () => useContext(StoreContext);

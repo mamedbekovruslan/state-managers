@@ -1,21 +1,21 @@
-import { useAppSelector } from "src/store/hooks";
+import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
-import { selectGroups } from "src/features/groups/selectors";
-import { selectContacts } from "src/features/contacts/selectors";
 import { memo } from "react";
 import { Col, Row } from "react-bootstrap";
 import { ContactCard } from "src/components/ContactCard";
 import { Empty } from "src/components/Empty";
 import { GroupContactsCard } from "src/components/GroupContactsCard";
+import { useStore } from "src/store";
 
-export const GroupPage = memo(() => {
+export const GroupPage = observer(() => {
   const { groupId } = useParams<{ groupId: string }>();
-  const groups = useAppSelector(selectGroups);
-  const contacts = useAppSelector(selectContacts);
-  const group = groups.find((g) => g.id === groupId);
+  const { groupsStore, contactsStore } = useStore();
+
+  const group = groupsStore.getGroupById(groupId!);
   const list = group
-    ? contacts.filter((c) => group.contactIds.includes(c.id))
+    ? contactsStore.list.filter((c) => group.contactIds.includes(c.id))
     : [];
+
   return group ? (
     <>
       <Col xxl={12}>

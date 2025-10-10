@@ -1,5 +1,6 @@
 import React, { memo, useEffect, useState } from "react";
-import { useAppSelector } from "src/store/hooks";
+import { observer } from "mobx-react-lite";
+
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Alert from "@mui/material/Alert";
@@ -7,20 +8,14 @@ import Alert from "@mui/material/Alert";
 import { ContactCard } from "src/components/ContactCard";
 import { FilterForm, FilterFormValues } from "src/components/FilterForm";
 
-import {
-  selectContacts,
-  selectContactsLoading,
-  selectContactsError,
-} from "src/features/contacts/selectors";
-import { selectGroups } from "src/features/groups/selectors";
 import { ContactDto } from "src/types/dto/ContactDto";
 import { Row, Col } from "react-bootstrap";
+import { useStore } from "src/store";
 
-export const ContactListPage = memo(() => {
-  const contacts = useAppSelector(selectContacts);
-  const groups = useAppSelector(selectGroups);
-  const loading = useAppSelector(selectContactsLoading);
-  const error = useAppSelector(selectContactsError);
+export const ContactListPage = observer(() => {
+  const { contactsStore, groupsStore } = useStore();
+  const { list: contacts, loading, error } = contactsStore;
+  const groups = groupsStore.list;
 
   const [filtered, setFiltered] = useState<ContactDto[]>(contacts);
 
