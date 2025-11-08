@@ -1,15 +1,15 @@
-import {Toast} from 'react-bootstrap';
-import React from 'react';
+import React, { memo } from "react";
+import Stack from "@mui/material/Stack";
+import Alert from "@mui/material/Alert";
+import AlertTitle from "@mui/material/AlertTitle";
 
-export const Empty = () => {
+export const Empty = memo(() => {
   return (
-    <Toast bg={'danger'}>
-      <Toast.Header closeButton={false}>
-        Empty
-      </Toast.Header>
-      <Toast.Body>
+    <Stack>
+      <Alert severity="error" variant="outlined">
+        <AlertTitle>Empty</AlertTitle>
         Data not found
-      </Toast.Body>
-    </Toast>
+      </Alert>
+    </Stack>
   );
-}
+});
